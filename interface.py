@@ -19,7 +19,7 @@ try:
     suspects = sorted([s["X"] for s in suspects_raw])
     crimes = sorted([c["X"] for c in crimes_raw])
 except Exception as e:
-    messagebox.showerror("Erreur de données", "Impossible de charger les suspects et les crimes depuis Prolog. Vérifiez les faits dans 'enquete.pl'.")
+    messagebox.showerror("Erreur de données", "Impossible de charger les suspects et les crimes depuis Prolog.")
     exit()
 
 def verifier_culpabilite():
@@ -40,7 +40,7 @@ def verifier_culpabilite():
         lbl_result.config(text=f" {suspect.capitalize()} n'est pas coupable de {crime.lower()}.", fg="#dc3545")
 
 def lister_coupables():
-    """Liste tous les suspects coupables pour un crime donné en interrogeant Prolog."""
+    
     crime = combo_crime.get()
     if not crime:
         messagebox.showwarning("Erreur", "Veuillez sélectionner un crime pour lister les coupables.")
